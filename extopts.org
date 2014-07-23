@@ -5,3 +5,4 @@ In other word, it does same thing as getopt but with more declarative interface.
 Moreover, extopts exceeds functionality of both getopt and glib command line arguments parsing.
 
 New page: [[https://github.com/githaff/extopts/wiki/newtitle][ttt]]
+New page: [[https://github.com/githaff/extopts/wiki/newt][ttt]]
