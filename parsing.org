@@ -1,0 +1,36 @@
+* Arguments parsing
+
+  Extopts understands only arguments with or without
+  parameter. Optional parameters are too rarely used and same time
+  they will bring undesirable complexity into usage, so this concept
+  was dropped.
+
+** Descripton
+   Typical arguments description array:
+   #+begin_src c
+     int   opts_int;
+     bool  opts_flag;
+     const char *opts_str;
+     bool  opts_help;
+     bool  opts_version;
+     
+     struct extopt opts[] = {
+         {
+             .name_long = "int",
+             .name_short = 'i',
+             EXTOPT_ARG_INT("INT", &opts_int),
+             .desc = "int option",
+         }, {
+             .name_long = "str",
+             EXTOPT_ARG_STR("STR", &opts_str),
+             .desc = "string option",
+         }, {
+             .name_long = "no-arg",
+             EXTOPT_NO_ARG(&opts_flag),
+             .desc = "boolean flag",
+         },
+         EXTOPTS_HELP(&opts_help),
+         EXTOPTS_VERSION(&opts_version),
+         EXTOPTS_END
+     };
+    #+end_src
