@@ -3,3 +3,5 @@ Extopts is a C library that helps to quickly build your C-applications with sane
 In other word, it does same thing as getopt but with more declarative interface. Similar to glib approach but BSD-licensed, plus no need to pull glib into dependencies only because of command line arguments parsing.
 
 Moreover, extopts exceeds functionality of both getopt and glib command line arguments parsing.
+
+New page: 
