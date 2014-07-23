@@ -1,3 +1,0 @@
-# Extopts
-
-smth
