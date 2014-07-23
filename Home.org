@@ -2,16 +2,15 @@
   Extopts is a C library that helps to quickly build your
   C-applications with sane standardized CLI.
 
-  In other word, it does same thing as getopt but with more
+  In other words, it does same thing as getopt but with more
   declarative interface and more features. Similar to glib approach
   but BSD-licensed and still more features.
-
 ** Full list of extopts features
    - [[https://github.com/githaff/extopts/wiki/parsing][command line arguments parsing]];
+     comment?
    - [[https://github.com/githaff/extopts/wiki/usage-gen][usage autogeneration]];
    - [[https://github.com/githaff/extopts/wiki/extmods][command modules support]];
    - [[https://github.com/githaff/extopts/wiki/autocomplete][autocompletion configs generation]] [To Be Done].
-
 ** Example
    Full usage example can be found within [[https://github.com/githaff/extopts/tree/master/src/example][source code]]. To build it one
    should call 'make example' after 'cmake .' command.
