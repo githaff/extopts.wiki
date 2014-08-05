@@ -34,55 +34,45 @@ pkg-config --libs --cflags extopts
   $(CC) $(CFLAGS) $(LIBS) main.c
 #+end_src
 
-*** Build
-    Extopts is based on cmake build system. Full build and package
-    install can be done with next sequence of actions:
+** Build
+   Extopts is based on cmake build system. Full build and package
+   install can be done with next sequence of actions:
 
-    1. get latest code from git
-
+   1. get latest code from git
 #+begin_src shell
-    git clone git@github.com:githaff/extopts.git
+   git clone git@github.com:githaff/extopts.git
 #+end_src
-
-    2. change directory into downloaded sources
-
+   2. change directory into downloaded sources
 #+begin_src shell
-    cd extopts
+   cd extopts
 #+end_src
-
-    3. prepare cmake build
-
+   3. prepare cmake build
 #+begin_src shell
-    cmake .
+   cmake .
 #+end_src
-
-    To specify target install path use option
-    -DCMAKE_INSTALL_PREFIX=/usr. Release build configuration can be
-    selected with -DCMAKE_BUILD_TYPE=Release. So full prepare command
-    for building distributed binaries packages will look somewhat like:
-
+      To specify target install path use option
+      -DCMAKE_INSTALL_PREFIX=/usr. Release build configuration can be
+      selected with -DCMAKE_BUILD_TYPE=Release. So full prepare
+      command for building distributed binaries packages will look
+      somewhat like:
 #+begin_src shell
-    cmake -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release
+   cmake -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release
 #+end_src
-
-    4. build binaries
-
+   4. build binaries
 #+begin_src shell
     make
 #+end_src
-
-    5. install binaries into system (must be runned with root
-       priveleges)
-
+   5. install binaries into system (must be runned with root
+      priveleges)
 #+begin_src shell
     make install
 #+end_src
 
-**** Notes
+*** Notes
 
-     Version information is stored within latest git tag or .version
-     file if present. To prepare distribution in form of source code
-     package command
+    Version information is stored within latest git tag or .version
+    file if present. To prepare distribution in form of source code
+    package command
 
 #+begin_src shell
      make dist
