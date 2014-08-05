@@ -5,11 +5,60 @@
   In other words, it does same thing as getopt but with more
   declarative interface and more features. Similar to glib approach
   but BSD-licensed and still more features.
+
 ** Full list of extopts features
    - [[https://github.com/githaff/extopts/wiki/parsing][command line arguments parsing]];
    - [[https://github.com/githaff/extopts/wiki/usage-gen][usage autogeneration]];
    - [[https://github.com/githaff/extopts/wiki/extmods][command modules support]];
    - [[https://github.com/githaff/extopts/wiki/autocomplete][autocompletion configs generation]] [To Be Done].
+
+** Using
+   This library has two main methods of using in your project: pkgconfig-
+   and cmake-based.
+
+*** Pkg-config
+   To link against extopts with simple makefile one can use compiler
+   flags taken from
+
+#+begin_src shell
+pkg-config --libs --cflags extopts
+#+end_src
+
+   For example:
+
+#+begin_src makefile
+  CC = gcc
+  CFLAGS += `pkg-config --cflags extopts`
+  LIBS   += `pkg-config --libs extopts`
+
+  $(CC) $(CFLAGS) $(LIBS) main.c
+#+end_src
+
+*** CMake
+    CMake-based project can use extopts by including following lines
+    into CMakeLists.txt:
+
+#+begin_src cmake
+  find_package (extopts)
+  include_directories(${EXTOPTS_INCLUDE_DIR})
+  target_link_libraries (${PROJECT} ${EXTOPTS_LIBRARY})
+#+end_src
+
+    So minimal cmake project will be:
+
+#+begin_src cmake
+  cmake_minimum_required (VERSION 2.8)
+
+  set (PROJECT "myprj")
+  project (${PROJECT})
+
+  add_executable (${PROJECT} main.c)
+
+  find_package (extopts)
+  include_directories(${EXTOPTS_INCLUDE_DIR})
+  target_link_libraries (${PROJECT} ${EXTOPTS_LIBRARY})
+#+end_src
+
 ** Example
    Full usage example can be found within [[https://github.com/githaff/extopts/tree/master/src/example][source code]]. To build it one
    should call 'make example' after 'cmake .' command.
