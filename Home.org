@@ -7,7 +7,7 @@
   but BSD-licensed and still more features.
 
 ** Full list of extopts features
-   - [[https://github.com/githaff/extopts/wiki/parsing][command line arguments parsing]];
+   - [[https://github.com/githaff/extopts/wiki/usage#basic-command-line-arguments-parsing][command line arguments parsing]];
    - [[https://github.com/githaff/extopts/wiki/usage-gen][usage autogeneration]];
    - [[https://github.com/githaff/extopts/wiki/extmods][command modules support]];
    - [[https://github.com/githaff/extopts/wiki/autocomplete][autocompletion configs generation]] [To Be Done].
