@@ -34,6 +34,31 @@ pkg-config --libs --cflags extopts
   $(CC) $(CFLAGS) $(LIBS) main.c
 #+end_src
 
+*** CMake
+    CMake-based project can use extopts by including following lines
+    into CMakeLists.txt:
+
+#+begin_src cmake
+  find_package (extopts)
+  include_directories(${EXTOPTS_INCLUDE_DIR})
+  target_link_libraries (${PROJECT} ${EXTOPTS_LIBRARY})
+#+end_src
+
+    So minimal cmake project will be:
+
+#+begin_src cmake
+  cmake_minimum_required (VERSION 2.8)
+
+  set (PROJECT "myprj")
+  project (${PROJECT})
+
+  add_executable (${PROJECT} main.c)
+
+  find_package (extopts)
+  include_directories(${EXTOPTS_INCLUDE_DIR})
+  target_link_libraries (${PROJECT} ${EXTOPTS_LIBRARY})
+#+end_src
+
 ** Build
    Extopts is based on cmake build system. Full build and package
    install can be done with next sequence of actions:
@@ -82,31 +107,6 @@ pkg-config --libs --cflags extopts
      with correct version info. Using github releases is prohibited
      since it doesn't carry version info and thus it will be assumed
      to be 0.0.0.
-
-*** CMake
-    CMake-based project can use extopts by including following lines
-    into CMakeLists.txt:
-
-#+begin_src cmake
-  find_package (extopts)
-  include_directories(${EXTOPTS_INCLUDE_DIR})
-  target_link_libraries (${PROJECT} ${EXTOPTS_LIBRARY})
-#+end_src
-
-    So minimal cmake project will be:
-
-#+begin_src cmake
-  cmake_minimum_required (VERSION 2.8)
-
-  set (PROJECT "myprj")
-  project (${PROJECT})
-
-  add_executable (${PROJECT} main.c)
-
-  find_package (extopts)
-  include_directories(${EXTOPTS_INCLUDE_DIR})
-  target_link_libraries (${PROJECT} ${EXTOPTS_LIBRARY})
-#+end_src
 
 ** Example
    Full usage example can be found within [[https://github.com/githaff/extopts/tree/master/src/example][source code]]. Comments on
