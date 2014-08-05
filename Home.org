@@ -67,11 +67,11 @@ pkg-config --libs --cflags extopts
       #+begin_src shell
       git clone git@github.com:githaff/extopts.git
       #+end_src
-   2. change directory into downloaded sources
+   1. change directory into downloaded sources
       #+begin_src shell
       cd extopts
       #+end_src
-   3. prepare cmake build
+   1. prepare cmake build
       #+begin_src shell
       cmake .
       #+end_src
@@ -83,11 +83,11 @@ pkg-config --libs --cflags extopts
       #+begin_src shell
       cmake -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release
       #+end_src
-   4. build binaries
+   1. build binaries
       #+begin_src shell
       make
       #+end_src
-   5. install binaries into system (must be runned with root
+   1. install binaries into system (must be runned with root
       priveleges)
       #+begin_src shell
       make install
@@ -103,10 +103,17 @@ pkg-config --libs --cflags extopts
      make dist
 #+end_src
 
-     can be used. It will create tar.gz-package without git info but
-     with correct version info. Using github releases is prohibited
-     since it doesn't carry version info and thus it will be assumed
-     to be 0.0.0.
+    can be used. It will create tar.gz-package without git info but
+    with correct version info. Using github releases is prohibited
+    since it doesn't carry version info and thus it will be assumed to
+    be 0.0.0.
+
+    Extopts example in project bu default is not built. It can be done
+    by command
+
+#+begin_src shell
+    make example
+#+end_src
 
 ** Example
    Full usage example can be found within [[https://github.com/githaff/extopts/tree/master/src/example][source code]]. Comments on
