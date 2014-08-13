@@ -95,6 +95,8 @@ pkg-config --libs --cflags extopts
 
 *** Notes
 
+**** Package source distribution
+
     Version information is stored within latest git tag or .version
     file if present. To prepare distribution in form of source code
     package command
@@ -104,12 +106,16 @@ pkg-config --libs --cflags extopts
 #+end_src
 
     can be used. It will create tar.gz-package without git info but
-    with correct version info. Using github releases is prohibited
-    since it doesn't carry version info and thus it will be assumed to
-    be 0.0.0.
+    with correct version info.
 
-    Extopts example in project bu default is not built. It can be done
-    by command
+    *Warning:* Using github releases is prohibited since it doesn't
+    carry version info and thus it will be assumed to be 0.0.0.
+
+**** Example build
+
+     Extopts source code contains fully working example which is not
+     built by default. To compile it one should prepare package as
+     described [[https://github.com/githaff/extopts/wiki#build][above]] and then compile example itself with command:
 
 #+begin_src shell
     make example
