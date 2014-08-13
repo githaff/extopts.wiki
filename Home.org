@@ -113,7 +113,7 @@ pkg-config --libs --cflags extopts
 
 **** Example build
 
-     Extopts source code contains fully working example which is not
+     Extopts source code contains fully working [[https://github.com/githaff/extopts/tree/master/src/example][example]] which is not
      built by default. To compile it one should prepare package as
      described [[https://github.com/githaff/extopts/wiki#build][above]] and then compile example itself with command:
 
@@ -121,6 +121,7 @@ pkg-config --libs --cflags extopts
     make example
 #+end_src
 
-** Example
-   Full usage example can be found within [[https://github.com/githaff/extopts/tree/master/src/example][source code]]. Comments on
-   library usage can be found at [[https://github.com/githaff/extopts/wiki/usage][example]] page.
+** Library usage
+
+   Full library API description with code samples can be found at
+   [[https://github.com/githaff/extopts/wiki/usage][usage]] page.
