@@ -111,7 +111,7 @@ pkg-config --libs --cflags extopts
     *Warning:* Using github releases is prohibited since it doesn't
     carry version info and thus it will be assumed to be 0.0.0.
 
-**** Example build
+**** Example
 
      Extopts source code contains fully working [[https://github.com/githaff/extopts/tree/master/src/example][example]] which is not
      built by default. To compile it one should prepare package as
