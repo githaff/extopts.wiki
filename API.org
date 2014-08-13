@@ -1,7 +1,3 @@
-Here lies thorough description of extopts API.
-
-
-
 * Extopts
 
   This portion of API presents basic extopts library
