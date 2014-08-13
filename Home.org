@@ -20,9 +20,7 @@
    To link against extopts with simple makefile one can use compiler
    flags taken from
 
-#+begin_src shell
-pkg-config --libs --cflags extopts
-#+end_src
+: pkg-config --libs --cflags extopts
 
    For example:
 
@@ -62,28 +60,36 @@ pkg-config --libs --cflags extopts
 ** Build
    Extopts is based on cmake build system. Full build and package
    install can be done with next sequence of actions:
-
+   
    1. get latest code from git
-    : git clone git@github.com:githaff/extopts.git
+
+: git clone git@github.com:githaff/extopts.git
 
    2. change directory into downloaded sources
+
 : cd extopts
 
    3. prepare cmake build
+
 : cmake .
+
       To specify target install path use option
       -DCMAKE_INSTALL_PREFIX=/usr. Release build configuration can be
       selected with -DCMAKE_BUILD_TYPE=Release. So full prepare
       command for building distributed binaries packages will look
       somewhat like:
+
 : cmake -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release
 
-   1. build binaries
+   4. build binaries
+
 : make
 
-   1. install binaries into system (must be runned with root
+   5. install binaries into system (must be runned with root
       priveleges)
+
 : make install
+
 
 *** Notes
 
