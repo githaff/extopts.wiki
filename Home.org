@@ -64,9 +64,9 @@ pkg-config --libs --cflags extopts
    install can be done with next sequence of actions:
 
    1. get latest code from git
-#+begin_src shell
+ #+begin_src shell
       git clone git@github.com:githaff/extopts.git
-#+end_src
+ #+end_src
    1. change directory into downloaded sources
 #+begin_src shell
       cd extopts
