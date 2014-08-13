@@ -64,34 +64,34 @@ pkg-config --libs --cflags extopts
    install can be done with next sequence of actions:
 
    1. get latest code from git
-      #+begin_src shell
+#+begin_src shell
       git clone git@github.com:githaff/extopts.git
-      #+end_src
+#+end_src
    1. change directory into downloaded sources
-      #+begin_src shell
+#+begin_src shell
       cd extopts
-      #+end_src
+#+end_src
    1. prepare cmake build
-      #+begin_src shell
+#+begin_src shell
       cmake .
-      #+end_src
+#+end_src
       To specify target install path use option
       -DCMAKE_INSTALL_PREFIX=/usr. Release build configuration can be
       selected with -DCMAKE_BUILD_TYPE=Release. So full prepare
       command for building distributed binaries packages will look
       somewhat like:
-      #+begin_src shell
+#+begin_src shell
       cmake -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release
-      #+end_src
+#+end_src
    1. build binaries
-      #+begin_src shell
+#+begin_src shell
       make
-      #+end_src
+#+end_src
    1. install binaries into system (must be runned with root
       priveleges)
-      #+begin_src shell
+#+begin_src shell
       make install
-      #+end_src
+#+end_src
 
 *** Notes
 
