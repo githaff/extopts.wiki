@@ -8,10 +8,10 @@ interface and more features. Similar to glib approach but BSD-licensed
 and still more features.
 
 ## Full list of extopts features
-* [https://github.com/githaff/extopts/wiki/usage#basic-command-line-arguments-parsing](command line arguments parsing);
-* [https://github.com/githaff/extopts/wiki/usage-gen](usage autogeneration);
-* [https://github.com/githaff/extopts/wiki/extmods](command modules support);
-* [https://github.com/githaff/extopts/wiki/autocomplete](autocompletion configs generation) [To Be Done].
+* [command line arguments parsing](https://github.com/githaff/extopts/wiki/usage#basic-command-line-arguments-parsing);
+* [usage autogeneration](https://github.com/githaff/extopts/wiki/usage-gen);
+* [command modules support](https://github.com/githaff/extopts/wiki/extmods);
+* [autocompletion configs generation](https://github.com/githaff/extopts/wiki/autocomplete) [To Be Done].
 
 ## Using
 
@@ -113,10 +113,10 @@ carry version info and thus it will be assumed to be 0.0.0.
 #### Example
 
 Extopts source code contains fully working
-[https://github.com/githaff/extopts/tree/master/src/example](example)
+[example](https://github.com/githaff/extopts/tree/master/src/example)
 which is not built by default. To compile it one should prepare
 package as described
-[https://github.com/githaff/extopts/wiki#build](above) and then
+[above](https://github.com/githaff/extopts/wiki#build) and then
 compile example itself with command:
 
 `make example`
@@ -124,6 +124,6 @@ compile example itself with command:
 ## Library usage
 
 Usage key features explained on code samples are presented at
-[https://github.com/githaff/extopts/wiki/usage](usage]) page. For more
+[usage](https://github.com/githaff/extopts/wiki/usage) page. For more
 thorough description of library functionality see
-[https://github.com/githaff/extopts/wiki/api](API) page.
+[API](https://github.com/githaff/extopts/wiki/api) page.
