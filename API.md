@@ -8,7 +8,7 @@ programmer directly.
 To use basic extopts
 
 ```c
-  #include <extopts/extopts.h>
+#include <extopts/extopts.h>
 ```
 
 should be inserted into source files.
