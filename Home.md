@@ -68,30 +68,30 @@ can be done with next sequence of actions:
    
 1. get latest code from git
 
-`git clone git@github.com:githaff/extopts.git`
+   `git clone git@github.com:githaff/extopts.git`
 
 2. change directory into downloaded sources
 
-`cd extopts`
+   `cd extopts`
 
 3. prepare cmake build
 
-`cmake .`
+   `cmake .`
 
 To specify target install path use option
 -DCMAKE_INSTALL_PREFIX=/usr. Release build configuration can be
 selected with -DCMAKE_BUILD_TYPE=Release. So full prepare command for
 building distributed binaries packages will look somewhat like:
 
-`cmake -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release`
+   `cmake -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release`
 
 4. build binaries
 
-`make`
+   `make`
 
 5. install binaries into system (must be runned with root priveleges)
 
-`make install`
+   `make install`
 
 
 ### Notes
