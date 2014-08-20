@@ -78,10 +78,10 @@ can be done with next sequence of actions:
 
    `cmake .`
 
-To specify target install path use option
--DCMAKE_INSTALL_PREFIX=/usr. Release build configuration can be
-selected with -DCMAKE_BUILD_TYPE=Release. So full prepare command for
-building distributed binaries packages will look somewhat like:
+   To specify target install path use option
+   -DCMAKE_INSTALL_PREFIX=/usr. Release build configuration can be
+   selected with -DCMAKE_BUILD_TYPE=Release. So full prepare command for
+   building distributed binaries packages will look somewhat like:
 
    `cmake -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_BUILD_TYPE=Release`
 
