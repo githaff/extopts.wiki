@@ -18,7 +18,7 @@ should be inserted into source files.
 ### extopts_get
 
 ```c
-  int extopts_get(int *argc, char *argv[], struct extopt *opts);
+int extopts_get(int *argc, char *argv[], struct extopt *opts);
 ```
 
 This is main extopts function which parses command line arguments
@@ -32,17 +32,53 @@ After processing argv will be rearranged so that:
    starting from 0th argument;
 2. 0th argument, path to application will be moved right after all
    non-option arguments followed by options and their arguments. It
-   also will be stored to 'extpath' variable.
+   also will be stored to [extpath](PAAAATH) variable.
 3. Short form of application name (its basename) will be stored at
    'extname'. In case of module execution it will be changed to format
    <APPNAME>-<MODNAME>.
 4. value by argc address will contain number of these non-option
    arguments.
 
-    Before:
-    <IMG>
-    After:
-    <IMG>
+Example of argv organization before extopts_get():
+
+```
+[./a.out] [--int] [42] [--flag] [--string] ["/some/string"] [arg-0] [arg-1]`
+|_________________________________argc=8__________________________________|
+```
+
+and after:
+
+```
+[some-arg-0] [some-arg-1] [./a.out]`
+|________argc=2_________|
+```
+
+This example can be implemented with following extopts description:
+
+```c
+bool opts_flag;
+int opts_int;
+const char *opts_str;
+
+struct extopt opts[] = {
+	{
+		.name_long = "int",
+		.name_short = 'i',
+		EXTOPT_ARG_INT("INT", &opts_myint),
+		.desc = "int option",
+	}, {
+		.name_long = "string",
+		EXTOPT_ARG_STR("STR", &opts_mystr),
+		.desc = "string option",
+	}, {
+		.name_long = "flag",
+		.name_short = 'f',
+		EXTOPT_NO_ARG(&opts_flag),
+		.desc = "boolean flag",
+	},
+	EXTOPTS_END
+};
+```
 
 ### extopts_usage
 
