@@ -56,25 +56,25 @@ and after:
 This example can be implemented using following extopts description:
 
 ```c
-bool opts_flag;
 int opts_int;
+bool opts_flag;
 const char *opts_str;
 
 struct extopt opts[] = {
 	{
 		.name_long = "int",
 		.name_short = 'i',
-		EXTOPT_ARG_INT("INT", &opts_myint),
+		EXTOPT_ARG_INT("INT", &opts_int),
 		.desc = "int option",
-	}, {
-		.name_long = "string",
-		EXTOPT_ARG_STR("STR", &opts_mystr),
-		.desc = "string option",
 	}, {
 		.name_long = "flag",
 		.name_short = 'f',
 		EXTOPT_NO_ARG(&opts_flag),
 		.desc = "boolean flag",
+	}, {
+		.name_long = "string",
+		EXTOPT_ARG_STR("STR", &opts_str),
+		.desc = "string option",
 	},
 	EXTOPTS_END
 };
