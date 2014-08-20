@@ -47,19 +47,11 @@ After processing argv will be rearranged so that:
 
 Example of argv organization before extopts_get():
 
-![before](https://github.com/githaff/extopts.wiki/blob/master/res/args-before-extopts_get.png)
-
-```
-[./a.out] [--int] [42] [--flag] [--string] ["/some/string"] [arg-0] [arg-1]`
-|_________________________________argc=8__________________________________|
-```
+[[/res/args-before-extopts_get.png]]
 
 and after:
 
-```
-[some-arg-0] [some-arg-1] [./a.out]`
-|________argc=2_________|
-```
+[[/res/args-after-extopts_get.png]]
 
 This example can be implemented using following extopts description:
 
