@@ -21,6 +21,8 @@ should be inserted into source files.
 int extopts_get(int *argc, char *argv[], struct extopt *opts);
 ```
 
+Process command line arguments.
+
 This is main extopts function which parses command line arguments
 according to passed extopts description structures array.
 
@@ -65,16 +67,16 @@ struct extopt opts[] = {
 		.name_long = "int",
 		.name_short = 'i',
 		EXTOPT_ARG_INT("INT", &opts_int),
-		.desc = "int option",
+		.desc = "int option description",
 	}, {
 		.name_long = "flag",
 		.name_short = 'f',
 		EXTOPT_NO_ARG(&opts_flag),
-		.desc = "boolean flag",
+		.desc = "boolean flag description",
 	}, {
 		.name_long = "string",
 		EXTOPT_ARG_STR("STR", &opts_str),
-		.desc = "string option",
+		.desc = "string option description",
 	},
 	EXTOPTS_END
 };
@@ -86,11 +88,28 @@ struct extopt opts[] = {
 void extopts_usage(struct extopt *opts);
 ```
 
+Print extopts-based usage to stdout.
+
+Output will be aligned according to option names, the result for
+example above will look like:
+
+```
+  -i, --int INT       int option description
+      --string STR    string option description
+  -f, --flag          boolean flag description
+```
+
 ### extopt_find
 
 ```c
 struct extopt *extopt_find(char *opt_str, struct extopt *opts);
 ```
+
+Find extopt structure by short or long option name.
+
+This function can be used to tweak command line parsing by creating
+own implementation of extopts_get() function while keeping other
+extopts features like usage autogeneration working.
 
 ### extopt_is_end
 
@@ -98,6 +117,13 @@ struct extopt *extopt_find(char *opt_str, struct extopt *opts);
 static char extopt_is_end(struct extopt opt);
 ```
 
+Check if extopt structure is array terminator.
+
+Useful for getting through all extopts in array since it can be not
+always statically defined.
+
+**Note:** it is mandatory that extopts descriptors array should always
+be ending with EXTOPTS_END struct.
 
 ## Types
 
