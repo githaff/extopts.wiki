@@ -28,14 +28,20 @@ It takes standard command line arguments starting from executable path
 in argv[0].
 
 After processing argv will be rearranged so that:
+
 1. all non-option arguments will be moved to the beginning of argv
    starting from 0th argument;
+
 2. 0th argument, path to application will be moved right after all
    non-option arguments followed by options and their arguments. It
-   also will be stored to [extpath](https://github.com/githaff/extopts/wiki/API#extpath) variable.
+   also will be stored to
+   [extpath](https://github.com/githaff/extopts/wiki/API#extpath)
+   variable.
+
 3. Short form of application name (its basename) will be stored at
    'extname'. In case of module execution it will be changed to format
    <APPNAME>-<MODNAME>.
+
 4. value by argc address will contain number of these non-option
    arguments.
 
