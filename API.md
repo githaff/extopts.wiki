@@ -53,7 +53,7 @@ and after:
 |________argc=2_________|
 ```
 
-This example can be implemented with following extopts description:
+This example can be implemented using following extopts description:
 
 ```c
 bool opts_flag;
@@ -241,12 +241,12 @@ enum extopt_argtype {
 
 ## Global variables
 
-* extname
+### extname
 
 ```c
 char *extname;
 ```
-* extpath
+### extpath
 
 ```c
 char *extpath;
