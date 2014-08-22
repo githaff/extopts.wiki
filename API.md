@@ -82,6 +82,20 @@ struct extopt opts[] = {
 };
 ```
 
+```c
+int extopts_get(int *argc, char *argv[], struct extopt *opts);
+```
+**Arguments**
+* `argc` - number of command line arguments received by typical
+  *main(int argc, char *argv[])* function;
+* `argv` - command line arguments in format received by typical
+  *main(int argc, char *argv[])* function;
+* `opts` - extopts array.
+
+**Return**
+* *0* in case of successfull options parsing;
+* error code otherwise.
+
 ### extopts_usage
 
 ```c
@@ -99,6 +113,9 @@ example above will look like:
   -f, --flag          boolean flag description
 ```
 
+**Arguments**
+* `opts` - extopts array.
+
 ### extopt_find
 
 ```c
@@ -111,6 +128,14 @@ This function can be used to tweak command line parsing by creating
 own implementation of extopts_get() function while keeping other
 extopts features like usage autogeneration working.
 
+**Arguments**:
+* `opt_str` - short or long name to find;
+* `opts` - extopts array.
+
+**Return**
+* pointer to corresponding extopt structure if found;
+* NULL otherwise.
+
 ### extopt_is_end
 
 ```c
@@ -121,6 +146,13 @@ Check if extopt structure is array terminator.
 
 Useful for getting through all extopts in array since it can be not
 always statically defined.
+
+**Arguments**:
+* `opt` - extopt structure to check.
+
+**Return**:
+* *true* - if extopt is terminator;
+* *false* - otherwise.
 
 **Note:** it is mandatory that extopts descriptors array should always
 be ending with EXTOPTS_END struct.
@@ -136,7 +168,7 @@ struct extopt {
 	char *desc;
 
 	/* Option argument */
-	int has_arg;
+	bool has_arg;
 	char *arg_name;
 	enum extopt_argtype arg_type;
 	union {
@@ -148,135 +180,248 @@ struct extopt {
 };
 ```
 
+Option descriptor structure.
+
+**Fields**
+* `name_long` - long option string (e.g. '--help', '--version')
+* `name_short` - short option char (e.g. 'h', 'v')
+* `desc` - string with option description. Will be used during
+  generating extopts usage. Lines will be breaked and aligned during
+  output.
+* `has_arg` - indicator of whether option has required argument.
+* `arg_name` - name of option argument for usage generation. This
+  string will appear in option description in form:
+  `-<name_short>, --<name_long> <arg_name>  <desc>`
+  For example:
+  `-s, --str STR  This option sets string`
+* `arg_type` - type of option argument. This option determines the way
+  argument will be parsed. For reference look
+  [argtype description](https://github.com/githaff/extopts/wiki/API#extopt_argtype).
+  Depending on `arg_type` value one of pointers in `arg` union will be
+  used.
+* `arg` - pointers union to place where parsed option argument value
+  will be stored. Basically, user rarely needs to work with this field
+  since same can be done with
+  [macros](https://github.com/githaff/extopts/wiki/API#extopt-structure-filling).
+  * `addr` - most common addr type used for almost every argument type;
+  * `const_str` - used for working with string arguments without typecast;
+  * `flag` - pointer to boolean for no-argument extopts. If this
+    option will be met in command line arguments then *true* will be
+    written by this address;
+  * `setter` - pointer to setter function in case of 'special' extopt
+    type. When this option will be met setter function `int
+    (*setter)(struct extopt *opt, const char *arg)` will be called. It
+    must parse `arg` argument string and return 0 in case of parsing
+    success.
+
 ### extopt_argtype
 
 ```c
 enum extopt_argtype {
-	/* Field 'arg' will be used as 'flag' pointing to flag for whether
-	 * parameter was met in command line or not */
 	EXTOPT_ARGTYPE_NO_ARG,
-	/* Field 'arg' will be used as 'setter' handler which will be
-	 * called for argument parsing */
 	EXTOPT_ARGTYPE_SPECIAL,
-	/* Field 'arg' will be used as 'addr' pointing to the variable of
-	 * corresponding size where parsed parameter argument value will
-	 * be stored */
-	/* Signed integers */
 	EXTOPT_ARGTYPE_INT,
 	EXTOPT_ARGTYPE_LINT,
 	EXTOPT_ARGTYPE_LLINT,
-	/* Unsigned integers */
 	EXTOPT_ARGTYPE_UINT,
 	EXTOPT_ARGTYPE_ULINT,
 	EXTOPT_ARGTYPE_ULLINT,
-	/* Floating-point */
 	EXTOPT_ARGTYPE_FLOAT,
 	EXTOPT_ARGTYPE_DOUBLE,
 	EXTOPT_ARGTYPE_LDOUBLE,
-	/* Strings */
-	EXTOPT_ARGTYPE_STR,     /* Field 'const_str' is used instead of 'addr' */
+	EXTOPT_ARGTYPE_STR,
 	EXTOPT_ARGTYPE_CHAR,
 };
 ```
 
-### extarg presence
+Enumeration of possible extopt argument types.
 
-```c
-  enum {
-      no_extarg,
-      required_extarg,
-  };
-```
+**Values**
+* `EXTOPT_ARGTYPE_NO_ARG` - option with no argument. After parsing
+  extopt `flag` field will contain *true* or *false* depending on
+  whether option was found;
+* `EXTOPT_ARGTYPE_SPECIAL` - option with manual argument
+  parsing. When met, `setter` function will be called;
+* `EXTOPT_ARGTYPE_INT` - option with *int* type argument. It will be
+  parsed with `strtol` and written by `addr` field address;
+* `EXTOPT_ARGTYPE_LINT` - option with *long int* type argument. It will be
+  parsed with `strtol` and written by `addr` field address;
+* `EXTOPT_ARGTYPE_LLINT` - option with *long long int* type argument. It will be
+  parsed with `strtoll` and written by `addr` field address;
+* `EXTOPT_ARGTYPE_UINT` - option with *unsigned int* type argument. It will be
+  parsed with `strtoul` and written by `addr` field address;
+* `EXTOPT_ARGTYPE_ULINT` - option with *unsigned long int* type argument. It will be
+  parsed with `strtoul` and written by `addr` field address;
+* `EXTOPT_ARGTYPE_ULLINT` - option with *unsigned long long int* type argument. It will be
+  parsed with `strtoull` and written by `addr` field address;
+* `EXTOPT_ARGTYPE_FLOAT` - option with *flat* type argument. It will be
+  parsed with `strtof` and written by `addr` field address;
+* `EXTOPT_ARGTYPE_DOUBLE` - option with *double* type argument. It will be
+  parsed with `strtod` and written by `addr` field address;
+* `EXTOPT_ARGTYPE_LDOUBLE` - option with *long double* type argument. It will be
+  parsed with `strtold` and written by `addr` field address;
+* `EXTOPT_ARGTYPE_STR` - option with string type argument (*const
+  char**). Argument string pointer will be and written by `const_str`
+  field address. Since it will point to string from *argv* itself,
+  modifying it might be not the best idea - better to copy it
+  somewhere else first.
+* `EXTOPT_ARGTYPE_CHAR` - option with *char* type argument (one-symbol
+  strings). This char will be written by `addr` field address.
 
 
 ## Macros
 
 ### Extopt structure filling
 
-#### Signed integer arguments
+Following macro are designated to help with extopts structures
+filling. It will handle `has_arg`, `arg_type`, `arg` and sometime
+`name_long` and `name_short` extopt fields. For more info look
+[argtype description](https://github.com/githaff/extopts/wiki/API#extopt_argtype).
 
-* EXTOPT_ARG_INT
-* EXTOPT_ARG_LINT
-* EXTOPT_ARG_LLINT
+This macros should be used insinde extopt function declaration.
+
+For example:
 
 ```c
-  #define EXTOPT_ARG_INT(NAME, ADDR)
-  #define EXTOPT_ARG_LINT(NAME, ADDR)
-  #define EXTOPT_ARG_LLINT(NAME, ADDR)
+struct extopt opts[] = {
+	{
+		.name_long = "int",
+		.name_short = 'i',
+		EXTOPT_ARG_INT("INT", &opts_int),
+		.desc = "int option description",
+	}, {
+		.name_long = "flag",
+		.name_short = 'f',
+		EXTOPT_NO_ARG(&opts_flag),
+		.desc = "boolean flag description",
+	}, {
+		.name_long = "string",
+		EXTOPT_ARG_STR("STR", &opts_str),
+		.desc = "string option description",
+	},
+	EXTOPTS_END
+};
 ```
+
+#### Signed integer arguments
+
+* `EXTOPT_ARG_INT(NAME, ADDR)`
+* `EXTOPT_ARG_LINT(NAME, ADDR)`
+* `EXTOPT_ARG_LLINT(NAME, ADDR)`
+
+Options with *int*, *long int* and *long long int* argument
+types. Argument is named *NAME* and will be parsed and written by
+address *ADDR*.
 
 #### Unsigned integer arguments
 
-* EXTOPT_ARG_UINT
-* EXTOPT_ARG_ULINT
-* EXTOPT_ARG_ULLINT
+* `EXTOPT_ARG_UINT(NAME, ADDR)`
+* `EXTOPT_ARG_ULINT(NAME, ADDR)`
+* `EXTOPT_ARG_ULLINT(NAME, ADDR)`
 
-```c
-  #define EXTOPT_ARG_UINT(NAME, ADDR)
-  #define EXTOPT_ARG_ULINT(NAME, ADDR)
-  #define EXTOPT_ARG_ULLINT(NAME, ADDR)
-```
+Options with *unsigned int*, *unsigned long int* and *unsigned long
+long int* argument types. Argument is named *NAME* and will be parsed
+and written by address *ADDR*.
 
 #### Floating-point arguments
 
-* EXTOPT_ARG_FLOAT
-* EXTOPT_ARG_DOUBLE
-* EXTOPT_ARG_LDOUBLE
+* `EXTOPT_ARG_FLOAT(NAME, ADDR)`
+* `EXTOPT_ARG_DOUBLE(NAME, ADDR)`
+* `EXTOPT_ARG_LDOUBLE(NAME, ADDR)`
 
-```c
-  #define EXTOPT_ARG_FLOAT(NAME, ADDR)
-  #define EXTOPT_ARG_DOUBLE(NAME, ADDR)
-  #define EXTOPT_ARG_LDOUBLE(NAME, ADDR)
-```
+Options with *float*, *double* and *long double* argument
+types. Argument is named *NAME* and will be parsed and written by
+address *ADDR*.
 
 #### String arguments
 
-* EXTOPT_ARG_STR
-* EXTOPT_ARG_CHAR
-
-```c
-  #define EXTOPT_ARG_STR(NAME, ADDR)
-  #define EXTOPT_ARG_CHAR(NAME, ADDR)
-```
+* `EXTOPT_ARG_STR(NAME, ADDR)` - option with *const char** argument
+  type. Argument is named *NAME* and target string pointer will be
+  written by address *ADDR*.
+* `EXTOPT_ARG_CHAR(NAME, ADDR)` - option with *char* argument
+  type. Argument is named *NAME* and will be written by *ADDR*.
 
 #### No arguments
 
-```c
-  #define EXTOPT_NO_ARG(FLAG_ADDR)
-```
+* `EXTOPT_NO_ARG(FLAG_ADDR)` - option with no arguments. If it
+  presents in command line arguments then *true* will be written by
+  *FLAG_ADDR* address.
 
 #### Special argument parser
 
-```c
-  #define EXTOPT_ARG_SPECIAL(NAME, SETTER_FUNC)
-```
+* `EXTOPT_ARG_SPECIAL(NAME, SETTER_FUNC)` - option with custom
+  argument type. Argument is named *NAME*. Instead of parsing custom
+  *SETTER_FUNC* handler will be called to process argument string.
 
 ### Pre-defined extopt structures
 
-* EXTOPTS_HELP
+This macros are designed to implement most commonly used command line
+options.
+
+Unlike structure filling macros these group of macros present
+fully-defined extopt structures and not only part of it. So in extopts
+array declaration they can be used like:
 
 ```c
-  #define EXTOPTS_HELP(FLAG_ADDR)
+struct extopt opts[] = {
+	{
+		.name_long = "int",
+		.name_short = 'i',
+		EXTOPT_ARG_INT("INT", &opts_int),
+		.desc = "int option description",
+	}, {
+		.name_long = "string",
+		EXTOPT_ARG_STR("STR", &opts_str),
+		.desc = "string option description",
+	},
+	EXTOPTS_HELP(&opts_help),
+	EXTOPTS_VERSION(&opts_version),
+	EXTOPTS_END
+};
 ```
-* EXTOPTS_VERSION
 
-```c
-  #define EXTOPTS_VERSION(FLAG_ADDR)
-```
-* EXTOPTS_END
+* `EXTOPTS_HELP(FLAG_ADDR)` - macro for defining standard help
+  option. It will create no-arguments option
+
+  `-h, --help   print this help and exit`
+
+  and will write *true* by *FLAG_ADDR* address in case this option is
+  present in command line arguments.
+
+* `EXTOPTS_VERSION(FLAG_ADDR)` - macro for defining standard version
+  option. It will create no-arguments option
+
+  `--version   print version information and exit`
+
+  and will write *true* by *FLAG_ADDR* address in case this option is
+  present in command line arguments.
+
+* `EXTOPTS_END` - extopts array terminator.
 
 ## Global variables
 
 ### extname
 
 ```c
-char *extname;
+const char *extname;
 ```
+
+Name of executable application. It is extracted from initial *argv[0]*
+parameter with `basename` function.
+
+This variable is filled after `extopts_get()` call.
+
 ### extpath
 
 ```c
-char *extpath;
+const char *extpath;
 ```
+
+Full path of executable application. It is extracted from initial
+*argv[0]* parameter.
+
+This variable is filled after `extopts_get()` call.
+
 
 # Extmods
 
