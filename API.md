@@ -426,9 +426,9 @@ This variable is filled after `extopts_get()` call.
 # Extmods
 
 Extmods API allows to create CLI utility based on commands system:
-application firstly receives command name, then - arguments for
-it. Nearest example is git: 'git' utility with commands 'commit',
-'pull', 'push' etc.
+application firstly receives command name, --- then - arguments -- for
+it. Nearest example is git: *git* utility with commands *commit*,
+*pull*, *push* etc.
 
 Functions of 'extmods' group allow to easily implement such command
 operation. Main utility can set its own policy of extracting command
