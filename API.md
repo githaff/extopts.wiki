@@ -94,7 +94,7 @@ int extopts_get(int *argc, char *argv[], struct extopt *opts);
 
 **Return**
 * *0* in case of successfull options parsing;
-* error code otherwise.
+* *error code* otherwise.
 
 ### extopts_usage
 
@@ -133,8 +133,8 @@ extopts features like usage autogeneration working.
 * `opts` - extopts array.
 
 **Return**
-* pointer to corresponding extopt structure if found;
-* NULL otherwise.
+* *pointer* to corresponding extopt structure if found;
+* *NULL* otherwise.
 
 ### extopt_is_end
 
@@ -426,15 +426,15 @@ This variable is filled after `extopts_get()` call.
 # Extmods
 
 Extmods API allows to create CLI utility based on commands system:
-application firstly receives command name, --- then - arguments -- for
+application firstly receives command name, then - arguments for
 it. Nearest example is git: *git* utility with commands *commit*,
 *pull*, *push* etc.
 
-Functions of 'extmods' group allow to easily implement such command
+Functions of **extmods** group allow to easily implement such command
 operation. Main utility can set its own policy of extracting command
-name from command line arguments, parse arguments related to this
-command and pass rest of arguments to main function of module, which
-is basically usual:
+name from command line arguments or use default with `extmod_extract`
+function, parse arguments related to this command and pass rest of
+arguments to main function of module, which is basically usual:
 
 ```c
   int func(int argc, char *argv[])
@@ -457,17 +457,71 @@ into source files.
 struct extmod *extmod_find(char *name);
 ```
 
+Find extmod descriptor by name.
+
+**Arguments**
+* `name` - name of extmod to find.
+
+**Return**
+* *pointer* to extmod structure if found;
+* *NULL* otherwise.
+
 ### extmod_extract
 
 ```c
 struct extmod *extmod_extract(int *argc, char *argv[]);
 ```
 
+Extract module name from command line arguments. Default policy.
+
+1. function checks if name of executable (*argv[0]*) presents one of
+   registered extmods. This helps to implement *barebox*-like
+   behaviour, when symbolic link '*cp*' -> *'barebox*' behaves like
+   '*cp*', '*ls*' -> *'barebox*' like '*ls*' etc. If execname is found
+   among modules - target extmod pointer returned.
+
+2. if module cannot be enferred from executable name then first
+   argument (*argv[1]*) is checked to contain one of modules. If it is
+   then this argument is extracted from passed `argv` and `argc` is
+   decremented, corresponding extmod pointer returned.
+
+3. if *argv[1]* also not corresponds to one of module names then
+   *NULL* is returned.
+
+This function normally should not be used after `extopts_get()` since
+first one will mess with command line arguments in way not compatible
+with extmods. The only exception is if you really know what you are
+doing (because I don't).
+
+**Arguments**
+* `argc` - pointer to starndard argc argument usually got from
+  `main(int argc, char *argv[])` function. Value may be decremented by
+  1 if module name was found in first command line argument;
+* `argv` - command line arguments from `main(int argc, char *argv[])`
+  function. 1-st argument (*argv[1]*) may be extracted if it presentd
+  module name (look above).
+
+**Return**
+* *pointer* to extmod descriptor structure if module found;
+* *NULL* if no module was found.
+
 ### extmod_exec
 
 ```c
 int extmod_exec(int argc, char *argv[], struct extmod *module);
 ```
+Execute module *main()*-function.
+
+**Arguments**
+* `argc` - number of command line arguments taken from `main(int argc,
+  char *argv[])`;
+* `argv` - command line arguments taken from `main(int argc, char
+  *argv[])`;
+* `module` - pointer to module to execute with specified command line
+  arguments.
+
+**Return**
+* *return code* of module *main()*-function.
 
 ### extmod_print_desc
 
@@ -475,35 +529,80 @@ int extmod_exec(int argc, char *argv[], struct extmod *module);
 void extmod_print_desc(struct extmod *module);
 ```
 
+Print module description specified in `desc` extmod field.
+
+Keyword `[[OPTIONS]]` is replaced with output of *extmod_print_opts()*
+function.
+
+**Arguments**
+* `module` - pointer to extmod descriptor structure.
+
 ### extmod_print_opts
 
 ```c
 void extmod_print_opts(struct extmod *module);
 ```
 
+Print module options.
+
+This function uses extopts feature to generate usage of module extopts
+if such were declared.
+
+**Arguments**
+* `module` - pointer to extmod descriptor structure.
+
 ### extmod_has_name
 
 ```c
-char extmod_has_name(struct extmod *module);
+bool extmod_has_name(struct extmod *module);
 ```
+
+Check if extmod has name.
+
+**Arguments**
+* `module` - pointer to extmod descriptor structure.
+
+**Return**
+* *true* if module has name;
+* *false* otherwise.
 
 ### extmod_has_desc
 
 ```c
-char extmod_has_desc(struct extmod *module);
+bool extmod_has_desc(struct extmod *module);
 ```
+
+Check if extmod has description.
+
+**Arguments**
+* `module` - pointer to extmod descriptor structure.
+
+**Return**
+* *true* if module has description;
+* *false* otherwise.
 
 ### extmod_has_opts
 
 ```c
-char extmod_has_opts(struct extmod *module);
+bool extmod_has_opts(struct extmod *module);
 ```
+
+Check if extmod has extopts declared.
+
+**Arguments**
+* `module` - pointer to extmod descriptor structure.
+
+**Return**
+* *true* if module has extopts;
+* *false* otherwise.
 
 ### extmods_usage_list
 
 ```c
 void extmods_usage_list(void);
 ```
+
+Print aligned list of modules with their description.
 
 ## Types
 
@@ -519,6 +618,23 @@ void extmods_usage_list(void);
   };
 ```
 
+Extmod descriptor structure.
+
+**Fields**
+* `name` - module name;
+* `exec` - pointer to module *main()*-function. Prototype is identical
+  to usual `int main(int argc, char *argv[])`;
+* `opts` - array of module options described in form of extopts;
+* `desc_short` - description string used by `extmods_usage_list()`
+  function;
+* `desc` - full module description used by `extmod_print_desc()`
+  function.
+
+**Note**: Normally this function is not instantiated manually since
+all modules must be composed into single array automatically. For this
+purposes
+[macro](https://github.com/githaff/extopts/wiki/API#extmod-declaration)
+is usually used.
 
 ## Macros
 
@@ -539,14 +655,56 @@ void extmods_usage_list(void);
       }
 ```
 
+Macro for declaring extmod instance. It will automatically compose all
+module descriptors into single array before executing initial *main()*
+function.
+
+* `NAME` - module name;
+* `EXEC` - module *main()* function;
+* `OPTS` - extopts array;
+* `DESC_SHORT` - short description for `extmods_usage_list()`
+  function;
+* `DESC` - full description for `extmod_print_desc()` function.
 
 ## Global variables
 
-* extmods
-  `struct extmod extmods[];`
-* extmods_num
-  `int extmods_num;`
-* extmod
-  `struct extmod *extmod;`
-* extmodname
-  `char extmodname[];`
+### extmods
+
+```c
+struct extmod extmods[];
+```
+
+Array of declared with `EXTMOD_DECL` extmod structures of size
+`extmods_num`.
+
+### extmods_num
+
+```c
+int extmods_num;
+```
+
+Numerber of declared with `EXTMOD_DECL` extmod structures.
+
+### extmod
+
+```c
+struct extmod *extmod;
+```
+
+Currently executing module. Outside of extmod *main()* function
+(`EXEC` in `EXTMOD_DECL` macro) it is *NULL*.
+
+### extmodname
+
+```c
+char extmodname[];
+```
+
+Name of currently executing module.
+
+Outpus of extmod execution function `extmodname` is empty string. From
+insinde of module it is:
+
+1. module name, if application was executed barebox-style (look
+   [extmod_extract description](https://github.com/githaff/extopts/wiki/API#extmod_extract)),
+2. composed as "<app_name>-<module_name>" otherwise.
