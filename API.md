@@ -475,9 +475,9 @@ struct extmod *extmod_extract(int *argc, char *argv[]);
 Extract module name from command line arguments. Default policy.
 
 1. function checks if name of executable (*argv[0]*) presents one of
-   registered extmods. This helps to implement *barebox*-like
-   behaviour, when symbolic link '*cp*' -> *'barebox*' behaves like
-   '*cp*', '*ls*' -> *'barebox*' like '*ls*' etc. If execname is found
+   registered extmods. This helps to implement *busybox*-like
+   behaviour, when symbolic link '*cp*' -> *busybox*' behaves like
+   '*cp*', '*ls*' -> *busybox*' like '*ls*' etc. If execname is found
    among modules - target extmod pointer returned.
 
 2. if module cannot be enferred from executable name then first
@@ -674,7 +674,7 @@ function.
 struct extmod extmods[];
 ```
 
-Array of declared with `EXTMOD_DECL` extmod structures of size
+Array of declared with `EXTMOD_DECL` extmod structures of size
 `extmods_num`.
 
 ### extmods_num
@@ -691,8 +691,8 @@ Numerber of declared with `EXTMOD_DECL` extmod structures.
 struct extmod *extmod;
 ```
 
-Currently executing module. Outside of extmod *main()* function
-(`EXEC` in `EXTMOD_DECL` macro) it is *NULL*.
+Currently executing module. Valid only inside of `extmod_exec()`
+call. Outside it is *NULL*.
 
 ### extmodname
 
@@ -702,9 +702,11 @@ char extmodname[];
 
 Name of currently executing module.
 
-Outpus of extmod execution function `extmodname` is empty string. From
-insinde of module it is:
+Has correct value only inside of `extmod_exec()` call. Outside it is
+*NULL*.
 
-1. module name, if application was executed barebox-style (look
+Module name is:
+
+1. module name, if application was executed busybox-style (look
    [extmod_extract description](https://github.com/githaff/extopts/wiki/API#extmod_extract)),
 2. composed as "<app_name>-<module_name>" otherwise.

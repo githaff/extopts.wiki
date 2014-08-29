@@ -18,6 +18,12 @@ and still more features.
 This library has two main methods of using in your project: pkgconfig-
 and cmake-based.
 
+**Note:** in this tutorial it is assumed that extopts & extmods are
+used with C-applications compiled for C99 standart (option *-std=c99*
+for gcc). Using with C90-programs presumably will not cause any issues
+but may (or may not) bring a couple of warnings with compilation flags
+`-Wall -pedantic`.
+
 ### Pkg-config
 
 To link against extopts with simple makefile one can use compiler
