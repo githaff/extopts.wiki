@@ -2,9 +2,9 @@ Extopts allows to create convinient CLI. This page presents its key
 features.
 
 For thorough description of extopts functionality please see
-[[https://github.com/githaff/extopts/wiki/api][API]] page. Working
-example of most of library capabilities can be found within
-[[https://github.com/githaff/extopts/tree/master/src/example][source tree]].
+[API](https://github.com/githaff/extopts/wiki/api) page. Working
+example of most of library capabilities can be found within [source
+tree](https://github.com/githaff/extopts/tree/master/src/example).
 
 
 # Command line arguments parsing
