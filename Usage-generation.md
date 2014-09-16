@@ -5,7 +5,7 @@ info in extopt description structures.
 Both extopts and extmods have their means of usage generation.
 
 
-# Extopts usage
+# Extopts
 
 Simpliest extopts-based applications can prepare usage output based on
 extopt structures description array.
@@ -71,7 +71,7 @@ extmods usage which is described on
 page.
 
 
-# Extmods usage
+# Extmods
 
 Like extopts allows to print options-based usage, extmods can compose
 modules usage. It includes list of accessible modules and module
