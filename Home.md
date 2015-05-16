@@ -11,7 +11,6 @@ and still more features.
 * [command line arguments parsing](https://github.com/githaff/extopts/wiki/usage#basic-command-line-arguments-parsing);
 * [usage autogeneration](https://github.com/githaff/extopts/wiki/usage-generation);
 * [command modules support](https://github.com/githaff/extopts/wiki/extmods);
-* [autocompletion configs generation](https://github.com/githaff/extopts/wiki/autocomplete) [To Be Done].
 
 ## Using
 
