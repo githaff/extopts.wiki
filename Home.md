@@ -47,7 +47,7 @@ CMakeLists.txt:
 
 ``` cmake
 find_package (extopts)
-include_directories(${EXTOPTS_INCLUDE_DIR})
+include_directories (${EXTOPTS_INCLUDE_DIR})
 target_link_libraries (${PROJECT} ${EXTOPTS_LIBRARY})
 ```
 
@@ -62,7 +62,7 @@ project (${PROJECT})
 add_executable (${PROJECT} main.c)
 
 find_package (extopts)
-include_directories(${EXTOPTS_INCLUDE_DIR})
+include_directories (${EXTOPTS_INCLUDE_DIR})
 target_link_libraries (${PROJECT} ${EXTOPTS_LIBRARY})
 ```
 
